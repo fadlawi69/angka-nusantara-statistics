@@ -3,8 +3,6 @@
 // and returns an SVG string the views drop into the page. All charts carry a
 // <title> so they stay meaningful to screen readers.
 
-const NS = 'http://www.w3.org/2000/svg';
-
 function esc(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 }

@@ -1,0 +1,176 @@
+/* Angka Nusantara — style.css
+   A warm "statistical yearbook" look: paper background, ink text, flag-red
+   masthead rule, and one accent colour per theme. System fonts only, so the
+   first load is just these local files. */
+
+:root {
+  --paper: #faf6ef;
+  --card: #ffffff;
+  --ink: #211d19;
+  --muted: #6f675c;
+  --line: #e4dccf;
+  --red: #bc2a24;
+  --teal: #0e7569;
+  --amber: #d97706;
+  --violet: #6d28d9;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  line-height: 1.55;
+}
+
+.wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+
+a { color: var(--red); }
+
+/* ---------- header ---------- */
+.site-head {
+  background: var(--card);
+  border-bottom: 3px solid var(--red);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+.head-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+.brand-mark {
+  background: var(--red);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.05rem;
+  border-radius: 10px;
+  padding: 8px 10px;
+  letter-spacing: 0.04em;
+}
+.brand-name { display: block; font-size: 1.3rem; font-weight: 700; line-height: 1.15; }
+.brand-sub { display: block; font-size: 0.78rem; color: var(--muted); font-family: system-ui, sans-serif; }
+
+nav.main-nav { display: flex; gap: 4px; flex-wrap: wrap; font-family: system-ui, sans-serif; }
+nav.main-nav a {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.92rem;
+  padding: 7px 11px;
+  border-radius: 999px;
+}
+nav.main-nav a:hover { background: var(--paper); }
+nav.main-nav a.active { background: var(--red); color: #fff; }
+
+/* ---------- type & layout ---------- */
+main.wrap { padding-top: 28px; padding-bottom: 40px; }
+h2 { font-size: 2rem; margin: 0 0 8px; line-height: 1.2; }
+h3 { font-size: 1.22rem; margin: 0 0 10px; }
+.lede { font-size: 1.08rem; color: #453f37; max-width: 68ch; margin: 0 0 10px; }
+.hero { margin-bottom: 22px; }
+.hero h2 { font-size: 2.5rem; }
+.page-head { margin-bottom: 20px; }
+
+.src {
+  display: inline-block;
+  font-family: system-ui, sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 2px 9px;
+  margin-top: 8px;
+  background: #fffdf9;
+}
+
+/* ---------- cards ---------- */
+.headlines, .cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+  gap: 14px;
+  margin: 18px 0 26px;
+}
+.headline, .card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.headline { text-decoration: none; color: var(--ink); transition: transform 0.12s ease, box-shadow 0.12s ease; }
+.headline:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(33, 29, 25, 0.10); }
+.card-label {
+  font-family: system-ui, sans-serif;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--muted);
+  margin: 0;
+}
+.headline-value { font-size: 2rem; font-weight: 700; color: var(--red); line-height: 1.1; }
+.card-value { font-size: 1.9rem; font-weight: 700; margin: 0; line-height: 1.15; }
+.card-value.sm { font-size: 1.25rem; }
+.card-note { color: #574f45; font-size: 0.92rem; margin: 0; }
+.card .src, .headline .src { align-self: flex-start; }
+
+/* ---------- figures & charts ---------- */
+.figure {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin: 0 0 22px;
+}
+.figure.feature { border-top: 4px solid var(--teal); }
+.caption { color: #574f45; font-size: 0.95rem; margin: 6px 0 4px; max-width: 72ch; }
+.chart { width: 100%; height: auto; display: block; }
+.chart-val { font-family: system-ui, sans-serif; font-size: 12.5px; font-weight: 600; fill: var(--ink); text-anchor: middle; }
+.chart-val-l { text-anchor: start; }
+.chart-lab { font-family: system-ui, sans-serif; font-size: 12px; fill: var(--muted); text-anchor: middle; }
+.chart-lab-r { text-anchor: end; font-size: 12.5px; fill: var(--ink); }
+.chart-axis { stroke: var(--line); stroke-width: 1.5; }
+.chart-area { fill: rgba(14, 117, 105, 0.10); }
+.chart-dot { stroke: #fff; stroke-width: 1.5; }
+
+/* ---------- waffle ---------- */
+.waffle-wrap { display: flex; gap: 26px; align-items: center; flex-wrap: wrap; margin: 10px 0 4px; }
+.waffle { width: 271px; max-width: 100%; height: auto; }
+.waffle-dot.age-young, .legend-swatch.age-young { fill: var(--amber); background: var(--amber); }
+.waffle-dot.age-work, .legend-swatch.age-work { fill: var(--teal); background: var(--teal); }
+.waffle-dot.age-old, .legend-swatch.age-old { fill: var(--violet); background: var(--violet); }
+.legend { display: flex; flex-direction: column; gap: 8px; font-family: system-ui, sans-serif; font-size: 0.92rem; }
+.legend-item { display: flex; align-items: center; gap: 8px; }
+.legend-swatch { width: 14px; height: 14px; border-radius: 50%; display: inline-block; flex: none; }
+
+/* ---------- table ---------- */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; font-family: system-ui, sans-serif; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); }
+td.num { font-weight: 600; white-space: nowrap; }
+
+/* ---------- footer & misc ---------- */
+.next-links p { font-size: 1rem; }
+.site-foot { border-top: 1px solid var(--line); background: var(--card); padding: 22px 0 30px; color: #574f45; font-size: 0.92rem; }
+.foot-nav { font-family: system-ui, sans-serif; font-size: 0.85rem; }
+
+@media (max-width: 640px) {
+  .hero h2 { font-size: 1.9rem; }
+  h2 { font-size: 1.6rem; }
+  .head-in { flex-direction: column; align-items: flex-start; }
+  .figure { padding: 16px; }
+  .waffle-wrap { flex-direction: column; align-items: flex-start; }
+  td.num { white-space: normal; }
+}
